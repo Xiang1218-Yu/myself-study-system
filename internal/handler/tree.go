@@ -144,7 +144,7 @@ func (h *TreeHandler) UpdateNodeSort(c *gin.Context) {
 		utils.FailBadRequest(c, "请求参数非法: "+err.Error())
 		return
 	}
-	if err := h.svc.UpdateSort(req.Items, uid); err != nil {
+	if err := h.svc.UpdateSort(req.Items, uid, req.KeepParent); err != nil {
 		writeServiceError(c, err)
 		return
 	}

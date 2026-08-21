@@ -66,10 +66,12 @@ func (r *NodeRepository) BatchUpdateSort(items []NodeSortItem) error {
 	return r.db.Transaction(func(tx *gorm.DB) error {
 		for _, it := range items {
 			fields := map[string]interface{}{"sort_order": it.SortOrder}
-			if it.ParentID != nil {
-				fields["parent_id"] = *it.ParentID
-			} else {
-				fields["parent_id"] = nil
+			if !it.KeepParent {
+				if it.ParentID != nil {
+					fields["parent_id"] = *it.ParentID
+				} else {
+					fields["parent_id"] = nil
+				}
 			}
 			if err := tx.Model(&models.SkillNode{}).Where("id = ?", it.ID).Updates(fields).Error; err != nil {
 				return err
@@ -81,9 +83,10 @@ func (r *NodeRepository) BatchUpdateSort(items []NodeSortItem) error {
 
 // NodeSortItem 排序更新项，与 dto 解耦（repository 不依赖 dto）。
 type NodeSortItem struct {
-	ID        string
-	ParentID  *string
-	SortOrder int
+	ID         string
+	ParentID   *string
+	SortOrder  int
+	KeepParent bool
 }
 
 // DeleteSubtree 删除节点及其整棵子树。

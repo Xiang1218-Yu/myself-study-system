@@ -56,28 +56,29 @@ type UpdateStatusRequest struct {
 
 // UpdateSortRequest 拖拽排序请求，batch 用于一次更新多个节点顺序。
 type UpdateSortRequest struct {
-	Items []SortItem `json:"items" binding:"required,min=1"`
+	Items      []SortItem `json:"items" binding:"required,min=1"`
+	KeepParent bool       `json:"keep_parent"`
 }
 
 // SortItem 单个排序项。
 type SortItem struct {
 	ID        string  `json:"id" binding:"required"`
-	ParentID  *string `json:"parent_id"`  // 支持跨层级拖拽时更新父节点
+	ParentID  *string `json:"parent_id"` // 支持跨层级拖拽时更新父节点
 	SortOrder int     `json:"sort_order"`
 }
 
 // NodeResponse 节点响应，含子节点构成树。
 type NodeResponse struct {
-	ID             string          `json:"id"`
-	ParentID       *string         `json:"parent_id"`
-	Name           string          `json:"name"`
-	Description    string          `json:"description"`
-	Status         string          `json:"status"`
-	EstimatedHours int             `json:"estimated_hours"`
-	ResourceURL    string          `json:"resource_url"`
-	SortOrder      int             `json:"sort_order"`
-	UpdatedAt      string          `json:"updated_at"`
-	Children       []NodeResponse  `json:"children"`
+	ID             string         `json:"id"`
+	ParentID       *string        `json:"parent_id"`
+	Name           string         `json:"name"`
+	Description    string         `json:"description"`
+	Status         string         `json:"status"`
+	EstimatedHours int            `json:"estimated_hours"`
+	ResourceURL    string         `json:"resource_url"`
+	SortOrder      int            `json:"sort_order"`
+	UpdatedAt      string         `json:"updated_at"`
+	Children       []NodeResponse `json:"children"`
 	// 节点维度（叶子节点自身或子树聚合），用于雷达图/进度统计。
-	SpentHours    float64 `json:"spent_hours"`
+	SpentHours float64 `json:"spent_hours"`
 }

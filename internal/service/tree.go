@@ -28,11 +28,11 @@ func NewTreeService(
 
 // 业务错误。
 var (
-	ErrTreeNotFound   = errors.New("技能树不存在")
-	ErrNodeNotFound   = errors.New("节点不存在")
-	ErrInvalidParent  = errors.New("父节点不存在或不属于同一棵树")
-	ErrInvalidStatus  = errors.New("非法的节点状态")
-	ErrCycleDetected  = errors.New("不能将节点移动到其子节点下，会形成环")
+	ErrTreeNotFound  = errors.New("技能树不存在")
+	ErrNodeNotFound  = errors.New("节点不存在")
+	ErrInvalidParent = errors.New("父节点不存在或不属于同一棵树")
+	ErrInvalidStatus = errors.New("非法的节点状态")
+	ErrCycleDetected = errors.New("不能将节点移动到其子节点下，会形成环")
 )
 
 // --- 技能树 ---
@@ -247,7 +247,7 @@ func (s *TreeService) UpdateStatus(nodeID, userID, status string) error {
 }
 
 // UpdateSort 批量更新排序。校验所有节点都属同一用户后批量写。
-func (s *TreeService) UpdateSort(items []dto.SortItem, userID string) error {
+func (s *TreeService) UpdateSort(items []dto.SortItem, userID string, keepParent bool) error {
 	if len(items) == 0 {
 		return nil
 	}
@@ -279,7 +279,7 @@ func (s *TreeService) UpdateSort(items []dto.SortItem, userID string) error {
 	repoItems := make([]repository.NodeSortItem, 0, len(items))
 	for _, it := range items {
 		repoItems = append(repoItems, repository.NodeSortItem{
-			ID: it.ID, ParentID: it.ParentID, SortOrder: it.SortOrder,
+			ID: it.ID, ParentID: it.ParentID, SortOrder: it.SortOrder, KeepParent: keepParent,
 		})
 	}
 	return s.nodeRepo.BatchUpdateSort(repoItems)
