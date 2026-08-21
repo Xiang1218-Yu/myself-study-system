@@ -23,19 +23,21 @@ type LogResponse struct {
 
 // CreateGoalRequest 创建目标请求。
 type CreateGoalRequest struct {
-	Title       string   `json:"title" binding:"required,max=100"`
-	Description string   `json:"description" binding:"max=2000"`
-	TargetDate  string   `json:"target_date"` // RFC3339 date，如 2026-09-01
-	NodeIDs     []string `json:"node_ids"`
+	Title        string   `json:"title" binding:"required,max=100"`
+	Description  string   `json:"description" binding:"max=2000"`
+	TargetDate   string   `json:"target_date"` // RFC3339 date，如 2026-09-01
+	NodeIDs      []string `json:"node_ids"`
+	ReplaceNodes *bool    `json:"replace_nodes"`
 }
 
 // UpdateGoalRequest 更新目标请求（字段可选）。
 type UpdateGoalRequest struct {
-	Title       *string  `json:"title" binding:"omitempty,max=100"`
-	Description *string `json:"description" binding:"omitempty,max=2000"`
-	TargetDate  *string `json:"target_date"`
-	Status      *string `json:"status" binding:"omitempty,max=20"`
-	NodeIDs     []string `json:"node_ids"`
+	Title        *string  `json:"title" binding:"omitempty,max=100"`
+	Description  *string  `json:"description" binding:"omitempty,max=2000"`
+	TargetDate   *string  `json:"target_date"`
+	Status       *string  `json:"status" binding:"omitempty,max=20"`
+	NodeIDs      []string `json:"node_ids"`
+	ReplaceNodes *bool    `json:"replace_nodes"`
 }
 
 // GoalResponse 目标响应。

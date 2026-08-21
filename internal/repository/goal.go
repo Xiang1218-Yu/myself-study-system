@@ -58,7 +58,7 @@ func (r *GoalRepository) Update(id, userID string, fields map[string]interface{}
 				return ErrNotFound
 			}
 		}
-		if replaceNodes {
+		if replaceNodes && len(nodeIDs) > 0 {
 			if err := r.replaceNodes(tx, id, nodeIDs); err != nil {
 				return err
 			}

@@ -52,7 +52,8 @@ func (h *GoalHandler) UpdateGoal(c *gin.Context) {
 		utils.FailBadRequest(c, "请求参数非法: "+err.Error())
 		return
 	}
-	if err := h.svc.UpdateGoal(c.Param("id"), uid, req); err != nil {
+	replaceNodes := req.ReplaceNodes == nil || *req.ReplaceNodes
+	if err := h.svc.UpdateGoalWithReplace(c.Param("id"), uid, req, replaceNodes); err != nil {
 		writeServiceError(c, err)
 		return
 	}

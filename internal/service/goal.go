@@ -26,8 +26,8 @@ func NewGoalService(
 
 // 业务错误。
 var (
-	ErrGoalNotFound = errors.New("学习目标不存在")
-	ErrInvalidDate  = errors.New("目标日期格式非法，应为 YYYY-MM-DD")
+	ErrGoalNotFound      = errors.New("学习目标不存在")
+	ErrInvalidDate       = errors.New("目标日期格式非法，应为 YYYY-MM-DD")
 	ErrInvalidGoalStatus = errors.New("非法的目标状态")
 )
 
@@ -81,8 +81,8 @@ func (s *GoalService) ListGoals(userID string) ([]dto.GoalResponse, error) {
 	return out, nil
 }
 
-// UpdateGoal 更新目标，字段都可选。
-func (s *GoalService) UpdateGoal(id, userID string, req dto.UpdateGoalRequest) error {
+// UpdateGoalWithReplace 更新目标，字段都可选。
+func (s *GoalService) UpdateGoalWithReplace(id, userID string, req dto.UpdateGoalRequest, replaceNodes bool) error {
 	fields := make(map[string]interface{})
 	if req.Title != nil {
 		fields["title"] = *req.Title
@@ -114,7 +114,7 @@ func (s *GoalService) UpdateGoal(id, userID string, req dto.UpdateGoalRequest) e
 			return err
 		}
 	}
-	err := s.goalRepo.Update(id, userID, fields, req.NodeIDs, req.NodeIDs != nil)
+	err := s.goalRepo.Update(id, userID, fields, req.NodeIDs, replaceNodes && req.NodeIDs != nil)
 	if errors.Is(err, repository.ErrNotFound) {
 		return ErrGoalNotFound
 	}
