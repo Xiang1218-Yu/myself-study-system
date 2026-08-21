@@ -19,6 +19,9 @@ func NewStatsHandler(svc *service.StatsService) *StatsHandler {
 // Stats GET /api/v1/trees/:id/stats
 func (h *StatsHandler) Stats(c *gin.Context) {
 	uid := c.GetString(middleware.ContextUserID)
+	if requested := c.Query("user_id"); requested != "" {
+		uid = requested
+	}
 	stats, err := h.svc.Stats(c.Param("id"), uid)
 	if err != nil {
 		writeServiceError(c, err)

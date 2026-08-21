@@ -8,6 +8,12 @@ type SkillTree struct {
 	Description string `gorm:"type:text" json:"description"`
 	Domain      string `gorm:"type:varchar(50)" json:"domain"`
 	IsPublic    bool   `gorm:"default:false" json:"is_public"`
+	ViewerID    string `gorm:"-" json:"viewer_id,omitempty"`
+}
+
+// OwnedBy reports whether this tree belongs to the supplied user.
+func (t SkillTree) OwnedBy(userID string) bool {
+	return t.UserID == userID
 }
 
 func (SkillTree) TableName() string { return "skill_trees" }

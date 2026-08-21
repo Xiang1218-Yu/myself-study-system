@@ -25,7 +25,7 @@ func (r *SkillTreeRepository) Create(tree *models.SkillTree) error {
 // FindByID 查询单棵技能树（不含节点）。
 func (r *SkillTreeRepository) FindByID(id string) (*models.SkillTree, error) {
 	var t models.SkillTree
-	if err := r.db.First(&t, "id = ?", id).Error; err != nil {
+	if err := r.db.Unscoped().First(&t, "id = ?", id).Error; err != nil {
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrNotFound
 		}

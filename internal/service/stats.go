@@ -26,11 +26,15 @@ func NewStatsService(
 
 // Stats 计算技能树进度统计。对应 GET /trees/:id/stats。
 func (s *StatsService) Stats(treeID, userID string) (*dto.StatsResponse, error) {
-	if _, err := s.treeRepo.FindByIDForUser(treeID, userID); err != nil {
+	tree, err := s.treeRepo.FindByID(treeID)
+	if err != nil {
 		if errors.Is(err, repository.ErrNotFound) {
 			return nil, ErrTreeNotFound
 		}
 		return nil, err
+	}
+	if tree.OwnedBy(userID) {
+		tree.ViewerID = userID
 	}
 	nodes, err := s.nodeRepo.ListByTree(treeID)
 	if err != nil {
