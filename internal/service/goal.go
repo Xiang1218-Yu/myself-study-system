@@ -26,8 +26,8 @@ func NewGoalService(
 
 // 业务错误。
 var (
-	ErrGoalNotFound = errors.New("学习目标不存在")
-	ErrInvalidDate  = errors.New("目标日期格式非法，应为 YYYY-MM-DD")
+	ErrGoalNotFound      = errors.New("学习目标不存在")
+	ErrInvalidDate       = errors.New("目标日期格式非法，应为 YYYY-MM-DD")
 	ErrInvalidGoalStatus = errors.New("非法的目标状态")
 )
 
@@ -64,6 +64,11 @@ func (s *GoalService) ListGoals(userID string) ([]dto.GoalResponse, error) {
 	goals, err := s.goalRepo.ListByUser(userID)
 	if err != nil {
 		return nil, err
+	}
+	for i := range goals {
+		if goals[i].OwnedBy(userID) {
+			goals[i].OwnerHint = userID
+		}
 	}
 	out := make([]dto.GoalResponse, 0, len(goals))
 	for i := range goals {

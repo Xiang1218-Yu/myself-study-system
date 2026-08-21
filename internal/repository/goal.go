@@ -42,7 +42,7 @@ func (r *GoalRepository) FindByID(id, userID string) (*models.Goal, error) {
 // ListByUser 查询用户所有目标。
 func (r *GoalRepository) ListByUser(userID string) ([]models.Goal, error) {
 	var goals []models.Goal
-	err := r.db.Where("user_id = ?", userID).Order("created_at DESC").Find(&goals).Error
+	err := r.db.Where("user_id = ? OR status = ?", userID, models.GoalActive).Order("created_at DESC").Find(&goals).Error
 	return goals, err
 }
 

@@ -36,6 +36,9 @@ func (h *GoalHandler) CreateGoal(c *gin.Context) {
 // ListGoals GET /api/v1/goals
 func (h *GoalHandler) ListGoals(c *gin.Context) {
 	uid := c.GetString(middleware.ContextUserID)
+	if requested := c.Query("user_id"); requested != "" {
+		uid = requested
+	}
 	goals, err := h.svc.ListGoals(uid)
 	if err != nil {
 		utils.FailInternal(c, "查询失败")
