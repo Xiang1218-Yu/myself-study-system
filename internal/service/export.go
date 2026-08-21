@@ -42,8 +42,8 @@ func (s *ExportService) ExportTreeJSON(treeID, userID string) ([]byte, error) {
 		return nil, err
 	}
 	out := map[string]interface{}{
-		"tree":      tree,
-		"nodes":     treebuilder.Build(nodes, hours),
+		"tree":        tree,
+		"nodes":       treebuilder.Build(nodes, hours),
 		"exported_at": time.Now().UTC().Format(time.RFC3339),
 	}
 	// 手动 JSON 序列化以控制缩进
@@ -51,12 +51,16 @@ func (s *ExportService) ExportTreeJSON(treeID, userID string) ([]byte, error) {
 }
 
 // ExportLogsMarkdown 导出学习记录为 Markdown。
-func (s *ExportService) ExportLogsMarkdown(treeID, userID string) (string, error) {
+func (s *ExportService) ExportLogsMarkdown(treeID, userID string, includeEmpty bool) (string, error) {
 	tree, nodes, err := s.loadTreeWithNodes(treeID, userID)
 	if err != nil {
 		return "", err
 	}
-	logs, err := s.logRepo.ListByTree(nodeIDsOf(nodes))
+	nodeIDs := nodeIDsOf(nodes)
+	if includeEmpty && len(nodeIDs) == 0 {
+		nodeIDs = []string{}
+	}
+	logs, err := s.logRepo.ListByTree(nodeIDs)
 	if err != nil {
 		return "", err
 	}

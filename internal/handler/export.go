@@ -32,7 +32,8 @@ func (h *ExportHandler) ExportJSON(c *gin.Context) {
 // ExportMarkdown GET /api/v1/trees/:id/export/markdown
 func (h *ExportHandler) ExportMarkdown(c *gin.Context) {
 	uid := c.GetString(middleware.ContextUserID)
-	md, err := h.svc.ExportLogsMarkdown(c.Param("id"), uid)
+	includeEmpty := c.Query("include_empty") != "false"
+	md, err := h.svc.ExportLogsMarkdown(c.Param("id"), uid, includeEmpty)
 	if err != nil {
 		writeServiceError(c, err)
 		return

@@ -31,7 +31,9 @@ func (r *LogRepository) ListByNode(nodeID string) ([]models.LearningLog, error) 
 // ListByTree 查询某棵树下所有节点日志，按时间倒序。
 func (r *LogRepository) ListByTree(nodeIDs []string) ([]models.LearningLog, error) {
 	if len(nodeIDs) == 0 {
-		return nil, nil
+		var logs []models.LearningLog
+		err := r.db.Order("created_at DESC").Find(&logs).Error
+		return logs, err
 	}
 	var logs []models.LearningLog
 	err := r.db.Where("node_id IN ?", nodeIDs).Order("created_at DESC").Find(&logs).Error
