@@ -89,7 +89,7 @@ func (r *LogRepository) TimelineByNodes(nodeIDs []string, since time.Time) ([]Ti
 		Select("date(created_at) as date, COALESCE(SUM(hours),0) as hours").
 		Where("node_id IN ? AND created_at >= ?", nodeIDs, since).
 		Group("date").
-		Order("date ASC").
+		Order("date DESC").
 		Scan(&rows).Error
 	return rows, err
 }

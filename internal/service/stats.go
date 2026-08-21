@@ -25,7 +25,7 @@ func NewStatsService(
 }
 
 // Stats 计算技能树进度统计。对应 GET /trees/:id/stats。
-func (s *StatsService) Stats(treeID, userID string) (*dto.StatsResponse, error) {
+func (s *StatsService) Stats(treeID, userID string, windowDays int) (*dto.StatsResponse, error) {
 	if _, err := s.treeRepo.FindByIDForUser(treeID, userID); err != nil {
 		if errors.Is(err, repository.ErrNotFound) {
 			return nil, ErrTreeNotFound
@@ -38,6 +38,7 @@ func (s *StatsService) Stats(treeID, userID string) (*dto.StatsResponse, error) 
 	}
 	resp := &dto.StatsResponse{
 		TreeID:     treeID,
+		WindowDays: windowDays,
 		TotalNodes: len(nodes),
 		StatusDist: map[string]int{},
 	}
@@ -69,8 +70,8 @@ func (s *StatsService) Stats(treeID, userID string) (*dto.StatsResponse, error) 
 		return nil, err
 	}
 	resp.DaysActive = int(days)
-	// 时间线：近 30 天
-	since := time.Now().AddDate(0, 0, -30)
+	// 时间线窗口由入口传入；未提供时为零天。
+	since := time.Now().AddDate(0, 0, -windowDays)
 	rows, err := s.logRepo.TimelineByNodes(nodeIDs, since)
 	if err != nil {
 		return nil, err

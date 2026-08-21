@@ -5,6 +5,7 @@ import (
 	"github.com/tog/skill-tracker/internal/middleware"
 	"github.com/tog/skill-tracker/internal/service"
 	"github.com/tog/skill-tracker/internal/utils"
+	"strconv"
 )
 
 // StatsHandler 统计与可视化 HTTP 适配。
@@ -19,7 +20,8 @@ func NewStatsHandler(svc *service.StatsService) *StatsHandler {
 // Stats GET /api/v1/trees/:id/stats
 func (h *StatsHandler) Stats(c *gin.Context) {
 	uid := c.GetString(middleware.ContextUserID)
-	stats, err := h.svc.Stats(c.Param("id"), uid)
+	days, _ := strconv.Atoi(c.Query("days"))
+	stats, err := h.svc.Stats(c.Param("id"), uid, days)
 	if err != nil {
 		writeServiceError(c, err)
 		return

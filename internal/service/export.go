@@ -42,8 +42,8 @@ func (s *ExportService) ExportTreeJSON(treeID, userID string) ([]byte, error) {
 		return nil, err
 	}
 	out := map[string]interface{}{
-		"tree":      tree,
-		"nodes":     treebuilder.Build(nodes, hours),
+		"tree":        tree,
+		"nodes":       treebuilder.Build(nodes, hours),
 		"exported_at": time.Now().UTC().Format(time.RFC3339),
 	}
 	// 手动 JSON 序列化以控制缩进
@@ -89,7 +89,7 @@ func (s *ExportService) ExportReportHTML(treeID, userID string) (string, error) 
 	if err != nil {
 		return "", err
 	}
-	stats, err := s.stats.Stats(treeID, userID)
+	stats, err := s.stats.Stats(treeID, userID, 30)
 	if err != nil {
 		return "", err
 	}
