@@ -73,7 +73,8 @@ func (h *TreeHandler) UpdateTree(c *gin.Context) {
 // DeleteTree DELETE /api/v1/trees/:id
 func (h *TreeHandler) DeleteTree(c *gin.Context) {
 	uid := c.GetString(middleware.ContextUserID)
-	if err := h.svc.DeleteTree(c.Param("id"), uid); err != nil {
+	treeID := c.Param("id")
+	if err := h.svc.DeleteTree(treeID, uid); err != nil {
 		writeServiceError(c, err)
 		return
 	}

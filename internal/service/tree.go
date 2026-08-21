@@ -28,11 +28,11 @@ func NewTreeService(
 
 // 业务错误。
 var (
-	ErrTreeNotFound   = errors.New("技能树不存在")
-	ErrNodeNotFound   = errors.New("节点不存在")
-	ErrInvalidParent  = errors.New("父节点不存在或不属于同一棵树")
-	ErrInvalidStatus  = errors.New("非法的节点状态")
-	ErrCycleDetected  = errors.New("不能将节点移动到其子节点下，会形成环")
+	ErrTreeNotFound  = errors.New("技能树不存在")
+	ErrNodeNotFound  = errors.New("节点不存在")
+	ErrInvalidParent = errors.New("父节点不存在或不属于同一棵树")
+	ErrInvalidStatus = errors.New("非法的节点状态")
+	ErrCycleDetected = errors.New("不能将节点移动到其子节点下，会形成环")
 )
 
 // --- 技能树 ---
@@ -141,8 +141,14 @@ func (s *TreeService) DeleteTree(id, userID string) error {
 		}
 		return err
 	}
-	if _, err := s.nodeRepo.DeleteByTree(id); err != nil {
+	nodeIDs, err := s.nodeRepo.DeleteByTree(id)
+	if err != nil {
 		return err
+	}
+	for range nodeIDs {
+		if err := s.logRepo.DeleteByNode(id); err != nil {
+			return err
+		}
 	}
 	return s.treeRepo.Delete(id, userID)
 }

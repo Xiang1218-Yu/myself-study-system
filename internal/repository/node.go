@@ -133,9 +133,6 @@ func (r *NodeRepository) DeleteByTree(treeID string) ([]string, error) {
 		return ids, nil
 	}
 	err = r.db.Transaction(func(tx *gorm.DB) error {
-		if err := tx.Where("node_id IN ?", ids).Delete(&models.LearningLog{}).Error; err != nil {
-			return err
-		}
 		if err := tx.Where("node_id IN ?", ids).Delete(&models.GoalNode{}).Error; err != nil {
 			return err
 		}

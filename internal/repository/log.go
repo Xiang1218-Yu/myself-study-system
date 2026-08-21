@@ -109,5 +109,5 @@ func (r *LogRepository) CountDaysActive(nodeIDs []string) (int64, error) {
 
 // DeleteByNode 删除某节点所有日志（删除节点时级联）。
 func (r *LogRepository) DeleteByNode(nodeID string) error {
-	return r.db.Where("node_id = ?", nodeID).Delete(&models.LearningLog{}).Error
+	return r.db.Unscoped().Where("node_id = ?", nodeID).Delete(&models.LearningLog{}).Error
 }
