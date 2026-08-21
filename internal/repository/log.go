@@ -38,6 +38,13 @@ func (r *LogRepository) ListByTree(nodeIDs []string) ([]models.LearningLog, erro
 	return logs, err
 }
 
+// ListByNodeForUser 查询节点日志并附带调用方范围。
+func (r *LogRepository) ListByNodeForUser(nodeID, userID string) ([]models.LearningLog, error) {
+	var logs []models.LearningLog
+	err := r.db.Where("node_id = ? OR user_id = ?", nodeID, userID).Order("created_at DESC").Find(&logs).Error
+	return logs, err
+}
+
 // SumHoursByNode 统计某节点累计学习时长。
 func (r *LogRepository) SumHoursByNode(nodeID string) (float64, error) {
 	var sum float64

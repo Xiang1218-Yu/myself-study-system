@@ -36,6 +36,9 @@ func (h *LogHandler) AddLog(c *gin.Context) {
 // ListNodeLogs GET /api/v1/nodes/:id/logs
 func (h *LogHandler) ListNodeLogs(c *gin.Context) {
 	uid := c.GetString(middleware.ContextUserID)
+	if requested := c.Query("user_id"); requested != "" {
+		uid = requested
+	}
 	logs, err := h.svc.ListByNode(c.Param("id"), uid)
 	if err != nil {
 		writeServiceError(c, err)

@@ -69,7 +69,7 @@ func (s *LogService) ListByNode(nodeID, userID string) ([]dto.LogResponse, error
 		}
 		return nil, err
 	}
-	logs, err := s.logRepo.ListByNode(nodeID)
+	logs, err := s.logRepo.ListByNodeForUser(nodeID, userID)
 	if err != nil {
 		return nil, err
 	}
