@@ -1,0 +1,30 @@
+{{define "stats.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+{{template "head" .}}
+<style>.chart-box{background:#fff;border-radius:.5rem;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:1rem}</style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+{{template "nav" .}}
+<main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="mb-4"><a id="back-to-tree" href="#" class="text-brand-600 text-sm">← 返回技能树</a></div>
+    <h1 class="text-2xl font-bold mb-4">统计看板</h1>
+    <div id="stats-overview" class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <p class="text-slate-500 col-span-full">加载中...</p>
+    </div>
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-6">
+        <div class="chart-box"><h2 class="font-semibold mb-2 text-sm">状态分布</h2><canvas id="pie-chart" height="220"></canvas></div>
+        <div class="chart-box"><h2 class="font-semibold mb-2 text-sm">技能掌握雷达图</h2><canvas id="radar-chart" height="220"></canvas></div>
+    </div>
+    <div class="chart-box">
+        <h2 class="font-semibold mb-2 text-sm">近30天学习时长</h2>
+        <canvas id="timeline-chart" height="100"></canvas>
+    </div>
+</main>
+{{template "scripts" .}}
+<script>window.TREE_ID = {{ .TreeID }};</script>
+<script src="/static/js/stats.js"></script>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,36 @@
+{{define "trees.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>{{template "head" .}}</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+{{template "nav" .}}
+<main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="flex items-center justify-between mb-6">
+        <h1 class="text-2xl font-bold">我的技能树</h1>
+        <button id="new-tree-btn" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded text-sm font-medium">+ 新建技能树</button>
+    </div>
+    <div id="new-tree-form" class="hidden bg-white rounded-lg shadow p-6 mb-6">
+        <h2 class="font-semibold mb-4">新建技能树</h2>
+        <form class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <input name="name" placeholder="技能树名称（如：后端开发）" required
+                   class="border border-slate-300 rounded px-3 py-2 md:col-span-2 focus:ring-2 focus:ring-brand-500 outline-none">
+            <input name="domain" placeholder="领域（后端/前端/运维）"
+                   class="border border-slate-300 rounded px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="is_public"> 公开</label>
+            <textarea name="description" placeholder="描述（可选）" rows="2"
+                      class="border border-slate-300 rounded px-3 py-2 md:col-span-2 focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+            <div class="md:col-span-2 flex gap-2">
+                <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded text-sm">创建</button>
+                <button type="button" id="cancel-new-tree" class="border px-4 py-2 rounded text-sm">取消</button>
+            </div>
+        </form>
+    </div>
+    <div id="trees-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <p class="text-slate-500 col-span-full">加载中...</p>
+    </div>
+</main>
+{{template "scripts" .}}
+<script src="/static/js/trees.js"></script>
+</body>
+</html>
+{{end}}

@@ -1,0 +1,13 @@
+{{- /* 公共导航栏。各页面通过 {{template "nav" .}} 引入。 */ -}}
+{{define "nav"}}
+<nav class="bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="/" class="flex items-center gap-2 font-bold text-brand-600 text-lg">
+            <span>🌱</span><span>SkillTree</span>
+        </a>
+        <div id="nav-user" class="flex items-center gap-3 text-sm">
+            <!-- 由 app.js 注入：未登录显示登录/注册；已登录显示用户名+退出 -->
+        </div>
+    </div>
+</nav>
+{{end}}

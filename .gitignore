@@ -1,0 +1,20 @@
+# 编译产物
+/skill-tracker
+/skill-tracker.exe
+*.exe
+
+# SQLite 数据库文件
+*.db
+*.db-journal
+
+# 环境配置
+.env
+.env.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# OS
+.DS_Store

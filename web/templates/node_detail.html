@@ -1,0 +1,43 @@
+{{define "node_detail.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>{{template "head" .}}</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+{{template "nav" .}}
+<main class="max-w-4xl mx-auto px-4 py-6">
+    <div class="mb-4"><a id="back-to-tree" href="#" class="text-brand-600 text-sm">← 返回技能树</a></div>
+    <div id="node-detail" class="bg-white rounded-lg shadow p-6">
+        <p class="text-slate-500">加载中...</p>
+    </div>
+    <div class="mt-6">
+        <div class="flex items-center justify-between mb-3">
+            <h2 class="text-lg font-semibold">学习日志</h2>
+            <button id="add-log-btn" class="bg-brand-600 hover:bg-brand-700 text-white px-3 py-1.5 rounded text-sm">+ 记录学习</button>
+        </div>
+        <div id="logs-list" class="space-y-3">
+            <p class="text-slate-500">暂无日志</p>
+        </div>
+    </div>
+    <div id="log-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md mx-4">
+            <h2 class="font-semibold mb-4">记录学习</h2>
+            <form id="log-form" class="space-y-3">
+                <input type="number" name="hours" step="0.5" min="0" max="24" placeholder="本次学习时长（小时）"
+                       class="w-full border border-slate-300 rounded px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                <textarea name="content" placeholder="学习了什么？有什么感想？" rows="4"
+                          class="w-full border border-slate-300 rounded px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+                <div class="flex gap-2">
+                    <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded text-sm">保存</button>
+                    <button type="button" id="cancel-log" class="border px-4 py-2 rounded text-sm">取消</button>
+                </div>
+                <p id="log-form-error" class="text-red-500 text-sm hidden"></p>
+            </form>
+        </div>
+    </div>
+</main>
+{{template "scripts" .}}
+<script>window.TREE_ID = {{ .TreeID }}; window.NODE_ID = {{ .NodeID }};</script>
+<script src="/static/js/node-detail.js"></script>
+</body>
+</html>
+{{end}}

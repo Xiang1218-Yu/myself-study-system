@@ -1,0 +1,60 @@
+{{define "tree_detail.html"}}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>{{template "head" .}}</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen">
+{{template "nav" .}}
+<main class="max-w-6xl mx-auto px-4 py-6">
+    <div class="mb-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+            <h1 id="tree-name" class="text-2xl font-bold">加载中...</h1>
+            <div class="flex gap-2 text-sm flex-wrap">
+                <a id="stats-link" href="#" class="bg-white border px-3 py-1.5 rounded hover:bg-slate-100">📊 统计</a>
+                <button id="export-json" class="bg-white border px-3 py-1.5 rounded hover:bg-slate-100">⬇ JSON</button>
+                <button id="export-md" class="bg-white border px-3 py-1.5 rounded hover:bg-slate-100">⬇ Markdown</button>
+                <button id="export-pdf" class="bg-white border px-3 py-1.5 rounded hover:bg-slate-100">⬇ 报告</button>
+                <button id="add-root-node" class="bg-brand-600 text-white px-3 py-1.5 rounded hover:bg-brand-700">+ 根节点</button>
+            </div>
+        </div>
+        <p id="tree-desc" class="text-slate-500 mt-1"></p>
+    </div>
+    <div id="node-form-modal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-lg p-6 w-full max-w-md mx-4">
+            <h2 class="font-semibold mb-4">添加节点</h2>
+            <form id="node-form" class="space-y-3">
+                <input type="hidden" name="parent_id">
+                <input name="name" placeholder="技能名称" required
+                       class="w-full border border-slate-300 rounded px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                <textarea name="description" placeholder="描述（可选）" rows="2"
+                          class="w-full border border-slate-300 rounded px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="number" name="estimated_hours" placeholder="预计时长(h)" min="0"
+                           class="border border-slate-300 rounded px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                    <select name="status" class="border border-slate-300 rounded px-3 py-2">
+                        <option value="not_started">未开始</option>
+                        <option value="learning">学习中</option>
+                        <option value="mastered">已掌握</option>
+                        <option value="expert">已精通</option>
+                    </select>
+                </div>
+                <input name="resource_url" type="url" placeholder="资源链接（可选 https://...）"
+                       class="w-full border border-slate-300 rounded px-3 py-2 focus:ring-2 focus:ring-brand-500 outline-none">
+                <div class="flex gap-2 pt-1">
+                    <button type="submit" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded text-sm">保存</button>
+                    <button type="button" id="cancel-node" class="border px-4 py-2 rounded text-sm">取消</button>
+                </div>
+                <p id="node-form-error" class="text-red-500 text-sm hidden"></p>
+            </form>
+        </div>
+    </div>
+    <div id="node-tree" class="bg-white rounded-lg shadow p-4 min-h-[300px]">
+        <p class="text-slate-500">加载中...</p>
+    </div>
+    <p class="text-xs text-slate-400 mt-2">提示：拖拽节点可调整顺序与层级；点击节点名查看详情与学习日志。</p>
+</main>
+{{template "scripts" .}}
+<script>window.TREE_ID = {{ .TreeID }};</script>
+<script src="/static/js/tree-detail.js"></script>
+</body>
+</html>
+{{end}}
