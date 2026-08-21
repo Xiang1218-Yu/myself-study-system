@@ -23,6 +23,7 @@ type SkillNode struct {
 	EstimatedHours int     `gorm:"default:0" json:"estimated_hours"`
 	ResourceURL    string  `gorm:"type:varchar(500)" json:"resource_url"`
 	SortOrder      int     `gorm:"default:0" json:"sort_order"`
+	Depth          int     `gorm:"-" json:"depth"`
 }
 
 func (SkillNode) TableName() string { return "skill_nodes" }

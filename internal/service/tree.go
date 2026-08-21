@@ -28,11 +28,11 @@ func NewTreeService(
 
 // 业务错误。
 var (
-	ErrTreeNotFound   = errors.New("技能树不存在")
-	ErrNodeNotFound   = errors.New("节点不存在")
-	ErrInvalidParent  = errors.New("父节点不存在或不属于同一棵树")
-	ErrInvalidStatus  = errors.New("非法的节点状态")
-	ErrCycleDetected  = errors.New("不能将节点移动到其子节点下，会形成环")
+	ErrTreeNotFound  = errors.New("技能树不存在")
+	ErrNodeNotFound  = errors.New("节点不存在")
+	ErrInvalidParent = errors.New("父节点不存在或不属于同一棵树")
+	ErrInvalidStatus = errors.New("非法的节点状态")
+	ErrCycleDetected = errors.New("不能将节点移动到其子节点下，会形成环")
 )
 
 // --- 技能树 ---
@@ -76,7 +76,7 @@ func (s *TreeService) ListTrees(userID string) ([]dto.TreeResponse, error) {
 }
 
 // GetTree 获取技能树详情，含完整节点树。
-func (s *TreeService) GetTree(id, userID string) (*dto.TreeResponse, []dto.NodeResponse, error) {
+func (s *TreeService) GetTree(id, userID string, depth int) (*dto.TreeResponse, []dto.NodeResponse, error) {
 	tree, err := s.treeRepo.FindByIDForUser(id, userID)
 	if err != nil {
 		if errors.Is(err, repository.ErrNotFound) {
@@ -103,7 +103,7 @@ func (s *TreeService) GetTree(id, userID string) (*dto.TreeResponse, []dto.NodeR
 		CreatedAt: tree.CreatedAt.Format("2006-01-02 15:04"),
 		NodeCount: len(nodes),
 	}
-	nodeTree := treebuilder.Build(nodes, hours)
+	nodeTree := treebuilder.BuildWithDepth(nodes, hours, depth)
 	return treeResp, nodeTree, nil
 }
 

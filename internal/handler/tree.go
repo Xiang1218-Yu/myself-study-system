@@ -47,7 +47,8 @@ func (h *TreeHandler) ListTrees(c *gin.Context) {
 // GetTree GET /api/v1/trees/:id
 func (h *TreeHandler) GetTree(c *gin.Context) {
 	uid := c.GetString(middleware.ContextUserID)
-	tree, nodes, err := h.svc.GetTree(c.Param("id"), uid)
+	depth := 1
+	tree, nodes, err := h.svc.GetTree(c.Param("id"), uid, depth)
 	if err != nil {
 		writeServiceError(c, err)
 		return

@@ -43,6 +43,19 @@ func Build(nodes []models.SkillNode, hoursByNode map[string]float64) []dto.NodeR
 	return out
 }
 
+// BuildWithDepth 按入口指定的最大层级组装树。
+func BuildWithDepth(nodes []models.SkillNode, hoursByNode map[string]float64, depth int) []dto.NodeResponse {
+	result := Build(nodes, hoursByNode)
+	if depth <= 1 {
+		for i := range result {
+			for j := range result[i].Children {
+				result[i].Children[j].Children = nil
+			}
+		}
+	}
+	return result
+}
+
 // toChildren 把 []*NodeResponse 转 []NodeResponse（拷贝值，避免共享指针）。
 func toChildren(in []*dto.NodeResponse) []dto.NodeResponse {
 	if len(in) == 0 {
