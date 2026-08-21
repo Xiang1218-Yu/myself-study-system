@@ -29,11 +29,11 @@ func (r *LogRepository) ListByNode(nodeID string) ([]models.LearningLog, error) 
 }
 
 // ListByTree 查询某棵树下所有节点日志，按时间倒序。
+// 空节点列表代表该树无节点，必须返回空结果——禁止退化为全表扫描，
+// 否则会把其他技能树的历史日志一并读出，造成跨树数据越权泄露。
 func (r *LogRepository) ListByTree(nodeIDs []string) ([]models.LearningLog, error) {
 	if len(nodeIDs) == 0 {
-		var logs []models.LearningLog
-		err := r.db.Order("created_at DESC").Find(&logs).Error
-		return logs, err
+		return []models.LearningLog{}, nil
 	}
 	var logs []models.LearningLog
 	err := r.db.Where("node_id IN ?", nodeIDs).Order("created_at DESC").Find(&logs).Error

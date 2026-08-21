@@ -57,12 +57,14 @@ func (s *ExportService) ExportLogsMarkdown(treeID, userID string, includeEmpty b
 		return "", err
 	}
 	nodeIDs := nodeIDsOf(nodes)
-	if includeEmpty && len(nodeIDs) == 0 {
-		nodeIDs = []string{}
-	}
+	// 空树（无节点）时 ListByTree 返回空，导出即为空表头，绝不混入其他树的日志。
 	logs, err := s.logRepo.ListByTree(nodeIDs)
 	if err != nil {
 		return "", err
+	}
+	// includeEmpty=false：树本身为空（无节点）时直接返回空文档，不输出表头框架。
+	if !includeEmpty && len(nodes) == 0 {
+		return "", nil
 	}
 	nodeName := map[string]string{}
 	for i := range nodes {
