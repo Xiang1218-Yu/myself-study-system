@@ -44,6 +44,10 @@ func (h *AuthHandler) Login(c *gin.Context) {
 		utils.FailBadRequest(c, "请求参数非法: "+err.Error())
 		return
 	}
+	if req.SessionHours < 0 {
+		utils.FailBadRequest(c, "会话时长不能为负数")
+		return
+	}
 	resp, err := h.svc.Login(req)
 	if err != nil {
 		h.writeAuthError(c, err)

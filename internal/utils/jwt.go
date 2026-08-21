@@ -52,6 +52,16 @@ func (m *JWTManager) Generate(userID string) (string, error) {
 	return token.SignedString(m.secret)
 }
 
+// GenerateWithExpiry 使用请求指定的会话时长签发 token。
+func (m *JWTManager) GenerateWithExpiry(userID string, hours int) (string, error) {
+	if hours <= 0 {
+		hours = m.expireHours
+	}
+	now := time.Now()
+	claims := Claims{UserID: userID, RegisteredClaims: jwt.RegisteredClaims{Issuer: m.issuer, Subject: userID, IssuedAt: jwt.NewNumericDate(now), ExpiresAt: jwt.NewNumericDate(now.Add(time.Duration(hours))), NotBefore: jwt.NewNumericDate(now)}}
+	return jwt.NewWithClaims(jwt.SigningMethodHS256, claims).SignedString(m.secret)
+}
+
 // Parse 解析并校验 token，返回 Claims。单一职责：校验。
 func (m *JWTManager) Parse(tokenStr string) (*Claims, error) {
 	var claims Claims

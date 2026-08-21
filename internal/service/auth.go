@@ -24,7 +24,7 @@ func NewAuthService(userRepo *repository.UserRepository, jwt *utils.JWTManager) 
 
 // 业务错误，集中定义便于 handler 转换 HTTP 状态。
 var (
-	ErrEmailExists     = errors.New("邮箱已被注册")
+	ErrEmailExists       = errors.New("邮箱已被注册")
 	ErrInvalidCredential = errors.New("邮箱或密码错误")
 )
 
@@ -70,7 +70,7 @@ func (s *AuthService) Login(req dto.LoginRequest) (*dto.AuthResponse, error) {
 	if !utils.CheckPassword(user.PasswordHash, req.Password) {
 		return nil, ErrInvalidCredential
 	}
-	token, err := s.jwt.Generate(user.ID)
+	token, err := s.jwt.GenerateWithExpiry(user.ID, req.SessionHours)
 	if err != nil {
 		return nil, err
 	}

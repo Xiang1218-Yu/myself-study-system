@@ -13,16 +13,17 @@ type RegisterRequest struct {
 
 // LoginRequest 登录请求。
 type LoginRequest struct {
-	Email    string `json:"email" binding:"required,email"`
-	Password string `json:"password" binding:"required"`
+	Email        string `json:"email" binding:"required,email"`
+	Password     string `json:"password" binding:"required"`
+	SessionHours int    `json:"session_hours" binding:"omitempty,min=1,max=168"`
 }
 
 // AuthResponse 认证响应，返回 token 与基础用户信息。
 type AuthResponse struct {
-	Token   string `json:"token"`
-	UserID  string `json:"user_id"`
-	Email   string `json:"email"`
-	Name    string `json:"name"`
+	Token  string `json:"token"`
+	UserID string `json:"user_id"`
+	Email  string `json:"email"`
+	Name   string `json:"name"`
 }
 
 // UserProfile 用户资料，用于前端展示。
